@@ -4,9 +4,13 @@ Builds Wine from CodeWeavers' published CrossOver source so that MobaXterm
 portable can run on Apple Silicon. Unofficial: not affiliated with Mobatek
 or CodeWeavers. MobaXterm is not included.
 
+> **Early version.** The build steps worked when run one at a time, but
+> `build.sh` has not yet been tested from start to finish. Please open an issue
+> if it fails.
+
 ## Requirements
 
-- Apple Silicon Mac with Rosetta
+- Apple Silicon Mac with Rosetta: `softwareupdate --install-rosetta`
 - Xcode command line tools: `xcode-select --install`
 - [Homebrew](https://brew.sh)
 - About 6 GB of free space
@@ -14,9 +18,11 @@ or CodeWeavers. MobaXterm is not included.
 
 ## Install
 
-1. Build Wine:
+1. Download this repo and build Wine. The build can take a while:
 
    ```sh
+   git clone https://github.com/renwac/mobaxterm-wine-mac.git
+   cd mobaxterm-wine-mac
    ./build.sh
    ```
 
@@ -43,9 +49,39 @@ Tested on an M1 Mac with macOS 26.4 and MobaXterm 26.7.
 
 | Feature | Status |
 |---|---|
-| SSH sessions | Working |
-| Local terminal | Not working in testing |
-| RDP | Not tested |
+| SSH with a key | Working |
+| SSH with a password | Not tested |
+| Local terminal | Not working in testing; use the Mac's Terminal |
+| RDP | Not tested; use Microsoft's Windows App |
+
+## Using SSH keys
+
+Your Mac's files are on the `Z:` drive. For example, `~/.ssh/id_ed25519` is
+`Z:\Users\YOUR_MAC_USERNAME\.ssh\id_ed25519`.
+
+If macOS asks to let MobaXterm access a folder, click Allow.
+
+## Troubleshooting
+
+- **The build fails:** delete `~/mobaxterm-wine-build` and run `./build.sh` again.
+- **"Already installed":** `build.sh` won't replace an existing build. To rebuild,
+  delete `~/Library/Application Support/MobaXterm-FreeWine/wine` first.
+- **MobaXterm doesn't open:** check
+  `~/Library/Application Support/MobaXterm-FreeWine/last-run.log`.
+
+## Uninstall
+
+This also deletes your saved MobaXterm sessions:
+
+```sh
+rm -rf /Applications/MobaXterm.app ~/Library/Application\ Support/MobaXterm-FreeWine ~/mobaxterm-wine-build
+```
+
+If you don't use the build tools for anything else:
+
+```sh
+brew uninstall mingw-w64 bison
+```
 
 ## Why build Wine?
 
