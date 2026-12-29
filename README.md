@@ -4,9 +4,8 @@ Builds Wine from CodeWeavers' published CrossOver source so that MobaXterm
 portable can run on Apple Silicon. Unofficial: not affiliated with Mobatek
 or CodeWeavers. MobaXterm is not included.
 
-> **Early version.** The build steps worked when run one at a time, but
-> `build.sh` has not yet been tested from start to finish. Please open an issue
-> if it fails.
+> **Early version.** `build.sh` has been tested from start to finish, but only on
+> one M1 Mac. Please open an issue if it fails on yours.
 
 ## Requirements
 
@@ -18,8 +17,8 @@ or CodeWeavers. MobaXterm is not included.
 
 ## Install
 
-1. Download this repo and run the script. It builds Wine, which can take a while,
-   and adds MobaXterm to Applications:
+1. Download this repo and run the script. It builds Wine (about 16 minutes on
+   an M1) and adds MobaXterm to Applications:
 
    ```sh
    git clone https://github.com/renwac/mobaxterm-wine-mac.git
