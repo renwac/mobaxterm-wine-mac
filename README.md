@@ -18,7 +18,8 @@ or CodeWeavers. MobaXterm is not included.
 
 ## Install
 
-1. Download this repo and build Wine. The build can take a while:
+1. Download this repo and run the script. It builds Wine, which can take a while,
+   and adds MobaXterm to Applications:
 
    ```sh
    git clone https://github.com/renwac/mobaxterm-wine-mac.git
@@ -32,16 +33,7 @@ or CodeWeavers. MobaXterm is not included.
    ~/Library/Application Support/MobaXterm-FreeWine/app
    ```
 
-3. Create the launcher:
-
-   ```sh
-   mkdir -p /Applications/MobaXterm.app/Contents/MacOS
-   cp launcher/Info.plist /Applications/MobaXterm.app/Contents/
-   cp launcher/MobaXterm /Applications/MobaXterm.app/Contents/MacOS/
-   codesign -s - --force /Applications/MobaXterm.app
-   ```
-
-4. Open MobaXterm from Applications. You can then delete `~/mobaxterm-wine-build`.
+3. Open MobaXterm from Applications. You can then delete `~/mobaxterm-wine-build`.
 
 ## Status
 
@@ -64,8 +56,8 @@ If macOS asks to let MobaXterm access a folder, click Allow.
 ## Troubleshooting
 
 - **The build fails:** delete `~/mobaxterm-wine-build` and run `./build.sh` again.
-- **"Already installed":** `build.sh` won't replace an existing build. To rebuild,
-  delete `~/Library/Application Support/MobaXterm-FreeWine/wine` first.
+- **To rebuild Wine:** delete `~/Library/Application Support/MobaXterm-FreeWine/wine`,
+  then run `./build.sh` again. Otherwise it only updates the launcher.
 - **MobaXterm doesn't open:** check
   `~/Library/Application Support/MobaXterm-FreeWine/last-run.log`.
 

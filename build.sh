@@ -1,10 +1,27 @@
 #!/bin/bash
 set -euo pipefail
+HERE="$(cd "$(dirname "$0")" && pwd)"
 R="$HOME/Library/Application Support/MobaXterm-FreeWine"
-[ -e "$R/wine" ] && { echo "Already installed: $R/wine"; exit 1; }
+APP="${APPS_DIR:-/Applications}/MobaXterm.app"
+
+install_launcher() {
+  mkdir -p "$R/app" "$APP/Contents/MacOS"
+  cp "$HERE/launcher/Info.plist" "$APP/Contents/"
+  cp "$HERE/launcher/MobaXterm" "$APP/Contents/MacOS/"
+  chmod +x "$APP/Contents/MacOS/MobaXterm"
+  codesign -s - --force "$APP"
+  echo "Launcher: $APP"
+  echo "Put your MobaXterm portable files in: $R/app"
+}
+
+if [ -e "$R/wine" ]; then
+  echo "Wine is already built, so only the launcher was updated."
+  install_launcher
+  exit 0
+fi
 if [ "$(uname -m)" = arm64 ]; then
   /opt/homebrew/bin/brew install bison mingw-w64
-  exec arch -x86_64 /bin/bash "$0"
+  exec arch -x86_64 /bin/bash "$HERE/$(basename "$0")"
 fi
 export PATH=/opt/homebrew/opt/bison/bin:/opt/homebrew/opt/mingw-w64/bin:/usr/bin:/bin:/usr/sbin:/sbin
 D="$HOME/mobaxterm-wine-build"; mkdir -p "$D"/{ft/lib,ft/o,b}; cd "$D"
@@ -40,5 +57,6 @@ done
 make -j"$(sysctl -n hw.ncpu)"
 make install-lib   # don't strip: it breaks Wine's loader
 cp "$D/ft/lib/libfreetype.6.dylib" "$D/inst/lib/"
-mkdir -p "$R/app"; mv "$D/inst" "$R/wine"
-echo "Done. Put your MobaXterm portable files in: $R/app"
+mkdir -p "$R"; mv "$D/inst" "$R/wine"
+echo "Wine is built."
+install_launcher

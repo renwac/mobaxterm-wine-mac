@@ -2,6 +2,17 @@
 # Runs MobaXterm portable in a Wine built from CrossOver 26.3's LGPL source.
 R="$HOME/Library/Application Support/MobaXterm-FreeWine"
 export WINEPREFIX="$R/prefix" WINEDEBUG=-all WINEDLLOVERRIDES="mscoree,mshtml=;winemenubuilder.exe=d"
-cd "$R/app" || exit 1
+mkdir -p "$R/app" && cd "$R/app" || exit 1
 EXE=(MobaXterm_Personal_*.exe(NOn[1]))
+if [[ -z "$EXE" || ! -x "$R/wine/bin/wine" ]]; then
+  if [[ -z "$EXE" ]]; then
+    MSG="Copy the files from the MobaXterm portable zip into the folder that opens next, then try again."
+  else
+    MSG="Wine is not built yet. Run build.sh first, then try again."
+  fi
+  print -r -- "$MSG" > "$R/last-run.log"
+  osascript -e 'on run a' -e 'display alert "MobaXterm is not set up yet" message (item 1 of a)' -e 'end run' "$MSG"
+  [[ -z "$EXE" ]] && open "$R/app"
+  exit 1
+fi
 exec "$R/wine/bin/wine" "$EXE" "$@" > "$R/last-run.log" 2>&1
