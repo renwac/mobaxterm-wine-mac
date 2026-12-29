@@ -1,0 +1,7 @@
+#!/bin/zsh
+# Runs MobaXterm portable in a Wine built from CrossOver 26.3's LGPL source.
+R="$HOME/Library/Application Support/MobaXterm-FreeWine"
+export WINEPREFIX="$R/prefix" WINEDEBUG=-all WINEDLLOVERRIDES="mscoree,mshtml=;winemenubuilder.exe=d"
+cd "$R/app" || exit 1
+EXE=(MobaXterm_Personal_*.exe(NOn[1]))
+exec "$R/wine/bin/wine" "$EXE" "$@" > "$R/last-run.log" 2>&1

@@ -1,0 +1,7 @@
+*.exe
+*.plugin
+*.ini
+*.zip
+*.tgz
+.DS_Store
+id_*
